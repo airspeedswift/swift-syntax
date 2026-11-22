@@ -49,6 +49,7 @@ public enum SyntaxNodeKind: String, CaseIterable, IdentifierConvertible, TypeCon
   case availabilityMacroDefinitionFile
   case awaitExpr
   case backDeployedAttributeArguments
+  case becomeStmt
   case binaryOperatorExpr
   case booleanLiteralExpr
   case borrowExpr

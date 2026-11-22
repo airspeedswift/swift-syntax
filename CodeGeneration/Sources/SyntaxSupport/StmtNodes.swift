@@ -653,6 +653,32 @@ public let STMT_NODES: [Node] = [
   ),
 
   Node(
+    kind: .becomeStmt,
+    base: .stmt,
+    experimentalFeature: .becomeStatements,
+    nameForDiagnostics: "'become' statement",
+    documentation: """
+      A guaranteed tail call: calls a function and returns its result, reusing
+      the caller's frame.
+
+       Written as:
+      ```swift
+      become <call>
+      ```
+      """,
+    children: [
+      Child(
+        name: "becomeKeyword",
+        kind: .token(choices: [.keyword(.become)])
+      ),
+      Child(
+        name: "expression",
+        kind: .node(kind: .expr)
+      ),
+    ]
+  ),
+
+  Node(
     kind: .thenStmt,
     base: .stmt,
     experimentalFeature: .thenStatements,

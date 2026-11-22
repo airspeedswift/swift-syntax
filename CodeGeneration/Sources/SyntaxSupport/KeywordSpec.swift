@@ -131,6 +131,7 @@ public enum Keyword: CaseIterable {
   case available
   case await
   case backDeployed
+  case become
   case before
   case block
   case borrow
@@ -399,6 +400,8 @@ public enum Keyword: CaseIterable {
       return KeywordSpec("await")
     case .backDeployed:
       return KeywordSpec("backDeployed")
+    case .become:
+      return KeywordSpec("become")
     case .before:
       return KeywordSpec("before")
     case .block:

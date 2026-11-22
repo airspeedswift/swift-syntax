@@ -751,6 +751,33 @@ extension RawSyntax {
     }
   }
 
+  @_spi(ExperimentalLanguageFeatures)
+  @_spi(RawSyntax)
+  public static func makeBecomeStmt(
+    _ unexpectedBeforeBecomeKeyword: RawSyntax?,
+    becomeKeyword: RawSyntax,
+    _ unexpectedBetweenBecomeKeywordAndExpression: RawSyntax?,
+    expression: RawSyntax,
+    _ unexpectedAfterExpression: RawSyntax?,
+    arena: __shared RawSyntaxArena
+  ) -> RawSyntax {
+    let hasUnexpected = unexpectedBeforeBecomeKeyword != nil || unexpectedBetweenBecomeKeywordAndExpression != nil || unexpectedAfterExpression != nil
+    return RawSyntax.makeLayout(
+      kind: .becomeStmt,
+      childCount: 2,
+      storage: hasUnexpected ? .layoutWithUnexpected : .layout,
+      arena: arena
+    ) { layout in
+      layout.initializeElement(at: 0, to: becomeKeyword)
+      layout.initializeElement(at: 1, to: expression)
+      if hasUnexpected {
+        layout.initializeElement(at: 2, to: unexpectedBeforeBecomeKeyword)
+          layout.initializeElement(at: 3, to: unexpectedBetweenBecomeKeywordAndExpression)
+          layout.initializeElement(at: 4, to: unexpectedAfterExpression)
+      }
+    }
+  }
+
   @_spi(RawSyntax)
   public static func makeBinaryOperatorExpr(
     _ unexpectedBeforeOperator: RawSyntax?,

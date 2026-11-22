@@ -291,6 +291,14 @@ open class SyntaxRewriter {
     return BackDeployedAttributeArgumentsSyntax(unsafeCasting: visitChildren(node._syntaxNode))
   }
 
+  /// Visit a `BecomeStmtSyntax`.
+  ///   - Parameter node: the node that is being visited
+  ///   - Returns: the rewritten node
+  @_spi(ExperimentalLanguageFeatures)
+  open func visit(_ node: BecomeStmtSyntax) -> StmtSyntax {
+    return StmtSyntax(BecomeStmtSyntax(unsafeCasting: visitChildren(node._syntaxNode)))
+  }
+
   /// Visit a ``BinaryOperatorExprSyntax``.
   ///   - Parameter node: the node that is being visited
   ///   - Returns: the rewritten node
@@ -2362,6 +2370,11 @@ open class SyntaxRewriter {
   }
 
   @inline(never)
+  private func visitBecomeStmtSyntaxImpl(_ node: Syntax) -> Syntax {
+    Syntax(visit(BecomeStmtSyntax(unsafeCasting: node)))
+  }
+
+  @inline(never)
   private func visitBinaryOperatorExprSyntaxImpl(_ node: Syntax) -> Syntax {
     Syntax(visit(BinaryOperatorExprSyntax(unsafeCasting: node)))
   }
@@ -3788,6 +3801,8 @@ open class SyntaxRewriter {
       return self.visitAwaitExprSyntaxImpl(_:)
     case .backDeployedAttributeArguments:
       return self.visitBackDeployedAttributeArgumentsSyntaxImpl(_:)
+    case .becomeStmt:
+      return self.visitBecomeStmtSyntaxImpl(_:)
     case .binaryOperatorExpr:
       return self.visitBinaryOperatorExprSyntaxImpl(_:)
     case .booleanLiteralExpr:
@@ -4390,6 +4405,8 @@ open class SyntaxRewriter {
       return visitAwaitExprSyntaxImpl(node)
     case .backDeployedAttributeArguments:
       return visitBackDeployedAttributeArgumentsSyntaxImpl(node)
+    case .becomeStmt:
+      return visitBecomeStmtSyntaxImpl(node)
     case .binaryOperatorExpr:
       return visitBinaryOperatorExprSyntaxImpl(node)
     case .booleanLiteralExpr:

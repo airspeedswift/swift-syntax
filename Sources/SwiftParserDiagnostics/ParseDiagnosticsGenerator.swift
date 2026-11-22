@@ -1182,6 +1182,23 @@ public class ParseDiagnosticsGenerator: SyntaxAnyVisitor {
     return .visitChildren
   }
 
+  @_spi(ExperimentalLanguageFeatures)
+  public override func visit(_ node: BecomeStmtSyntax) -> SyntaxVisitorContinueKind {
+    if shouldSkip(node) {
+      return .skipChildren
+    }
+    if !node.expression.is(MissingExprSyntax.self) {
+      exchangeNodes(
+        unexpected: node.unexpectedBeforeBecomeKeyword,
+        unexpectedNodeCondition: { $0.tokenKind == .keyword(.try) },
+        correctNodes: [node.expression.as(TryExprSyntax.self)?.tryKeyword],
+        message: { _ in .tryMustBePlacedOnBecomeExpr },
+        moveFixIt: { MoveTokensAfterFixIt(movedTokens: $0, after: .keyword(.become)) }
+      )
+    }
+    return .visitChildren
+  }
+
   public override func visit(_ node: PlatformVersionSyntax) -> SyntaxVisitorContinueKind {
     if shouldSkip(node) {
       return .skipChildren

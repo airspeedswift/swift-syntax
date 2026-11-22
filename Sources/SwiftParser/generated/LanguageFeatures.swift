@@ -88,9 +88,13 @@ extension Parser.LanguageFeatures {
   @_spi(ExperimentalLanguageFeatures)
   public static let singleYieldFunctions = Self (rawValue: 1 << 14)
 
+  /// Whether to enable the parsing of 'become' statements for guaranteed tail calls.
+  @_spi(ExperimentalLanguageFeatures)
+  public static let becomeStatements = Self (rawValue: 1 << 15)
+
   /// Whether to disable the parsing of bare slash regex literals; `#/.../#` literals are still parsed.
   @_spi(Compiler)
-  public static let disableBareSlashRegexLiterals = Self (rawValue: 1 << 15)
+  public static let disableBareSlashRegexLiterals = Self (rawValue: 1 << 16)
 
   /// Creates a new value representing the feature with the given name, or
   /// returns nil if the name is not recognized.
@@ -127,6 +131,8 @@ extension Parser.LanguageFeatures {
       self = .extendedSpecializedAttribute
     case "SingleYieldFunctions":
       self = .singleYieldFunctions
+    case "BecomeStatements", "Become":
+      self = .becomeStatements
     default:
       return nil
     }

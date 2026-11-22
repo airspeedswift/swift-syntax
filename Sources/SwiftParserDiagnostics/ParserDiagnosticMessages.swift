@@ -299,6 +299,9 @@ extension DiagnosticMessage where Self == StaticParserError {
   public static var tryMustBePlacedOnThenExpr: Self {
     .init("'try' must be placed on the produced expression")
   }
+  public static var tryMustBePlacedOnBecomeExpr: Self {
+    .init("'try' must be placed on the tail-called expression")
+  }
   public static var tryOnInitialValueExpression: Self {
     .init("'try' must be placed on the initial value expression")
   }

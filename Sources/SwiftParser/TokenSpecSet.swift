@@ -90,6 +90,7 @@ enum AccessorModifier: TokenSpecSet {
 }
 
 enum CanBeStatementStart: TokenSpecSet {
+  case become
   case `break`
   case `continue`
   case `defer`
@@ -110,6 +111,7 @@ enum CanBeStatementStart: TokenSpecSet {
   init?(lexeme: Lexer.Lexeme, languageFeatures: Parser.LanguageFeatures) {
     guard let keyword = lexeme.keyword else { return nil }
     switch keyword {
+    case .become where languageFeatures.contains(.becomeStatements): self = .become
     case .break: self = .break
     case .continue: self = .continue
     case .defer: self = .defer
@@ -132,6 +134,7 @@ enum CanBeStatementStart: TokenSpecSet {
 
   var spec: TokenSpec {
     switch self {
+    case .become: return .keyword(.become)
     case .break: return .keyword(.break)
     case .continue: return .keyword(.continue)
     case .defer: return .keyword(.defer)

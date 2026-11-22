@@ -489,6 +489,14 @@ func validateLayout(layout: RawLayoutChildren, as kind: SyntaxKind) {
     assertNoError(kind, 5, verify(layout[5], as: PlatformVersionItemListSyntax.self, isKindOf: PlatformVersionItemListSyntax.isKindOf))
     assertNoError(kind, 6, verify(layout[6], as: UnexpectedNodesSyntax?.self, isKindOf: UnexpectedNodesSyntax.isKindOf))
   }
+  func validateBecomeStmtSyntax(kind: SyntaxKind, layout: RawLayoutChildren) {
+    assert(layout.count == 5)
+    assertNoError(kind, 0, verify(layout[0], as: UnexpectedNodesSyntax?.self, isKindOf: UnexpectedNodesSyntax.isKindOf))
+    assertNoError(kind, 1, verify(layout[1], as: TokenSyntax.self, tokenChoices: [.keyword("become")]))
+    assertNoError(kind, 2, verify(layout[2], as: UnexpectedNodesSyntax?.self, isKindOf: UnexpectedNodesSyntax.isKindOf))
+    assertNoError(kind, 3, verify(layout[3], as: ExprSyntax.self, isKindOf: ExprSyntax.isKindOf))
+    assertNoError(kind, 4, verify(layout[4], as: UnexpectedNodesSyntax?.self, isKindOf: UnexpectedNodesSyntax.isKindOf))
+  }
   func validateBinaryOperatorExprSyntax(kind: SyntaxKind, layout: RawLayoutChildren) {
     assert(layout.count == 3)
     assertNoError(kind, 0, verify(layout[0], as: UnexpectedNodesSyntax?.self, isKindOf: UnexpectedNodesSyntax.isKindOf))
@@ -3219,6 +3227,8 @@ func validateLayout(layout: RawLayoutChildren, as kind: SyntaxKind) {
     validateAwaitExprSyntax(kind: kind, layout: layout)
   case .backDeployedAttributeArguments:
     validateBackDeployedAttributeArgumentsSyntax(kind: kind, layout: layout)
+  case .becomeStmt:
+    validateBecomeStmtSyntax(kind: kind, layout: layout)
   case .binaryOperatorExpr:
     validateBinaryOperatorExprSyntax(kind: kind, layout: layout)
   case .booleanLiteralExpr:

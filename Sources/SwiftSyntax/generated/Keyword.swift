@@ -73,6 +73,7 @@ public enum Keyword: UInt8, Hashable, Sendable {
   case available
   case await
   case backDeployed
+  case become
   case before
   case block
   case borrow
@@ -453,6 +454,8 @@ public enum Keyword: UInt8, Hashable, Sendable {
       self = ._const
     case 0x6c61636f6c5f:  // _local
       self = ._local
+    case 0x656d6f636562:  // become
+      self = .become
     case 0x65726f666562:  // before
       self = .before
     case 0x776f72726f62:  // borrow
@@ -922,6 +925,7 @@ public enum Keyword: UInt8, Hashable, Sendable {
     "available",
     "await",
     "backDeployed",
+    "become",
     "before",
     "block",
     "borrow",

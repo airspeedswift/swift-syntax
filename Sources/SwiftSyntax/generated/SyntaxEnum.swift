@@ -46,6 +46,8 @@ public enum SyntaxEnum: Sendable {
   case availabilityMacroDefinitionFile(AvailabilityMacroDefinitionFileSyntax)
   case awaitExpr(AwaitExprSyntax)
   case backDeployedAttributeArguments(BackDeployedAttributeArgumentsSyntax)
+  @_spi(ExperimentalLanguageFeatures)
+  case becomeStmt(BecomeStmtSyntax)
   case binaryOperatorExpr(BinaryOperatorExprSyntax)
   case booleanLiteralExpr(BooleanLiteralExprSyntax)
   case borrowExpr(BorrowExprSyntax)
@@ -389,6 +391,8 @@ extension Syntax {
       return .awaitExpr(AwaitExprSyntax(self)!)
     case .backDeployedAttributeArguments:
       return .backDeployedAttributeArguments(BackDeployedAttributeArgumentsSyntax(self)!)
+    case .becomeStmt:
+      return .becomeStmt(BecomeStmtSyntax(self)!)
     case .binaryOperatorExpr:
       return .binaryOperatorExpr(BinaryOperatorExprSyntax(self)!)
     case .booleanLiteralExpr:
@@ -1237,6 +1241,8 @@ extension PatternSyntax {
 
 /// Enum to exhaustively switch over all different Stmt syntax nodes.
 public enum StmtSyntaxEnum {
+  @_spi(ExperimentalLanguageFeatures)
+  case becomeStmt(BecomeStmtSyntax)
   case breakStmt(BreakStmtSyntax)
   case continueStmt(ContinueStmtSyntax)
   case deferStmt(DeferStmtSyntax)
@@ -1261,6 +1267,8 @@ extension StmtSyntax {
   /// Get an enum that can be used to exhaustively switch over all Stmt syntax nodes.
   public func `as`(_: StmtSyntaxEnum.Type) -> StmtSyntaxEnum {
     switch raw.kind {
+    case .becomeStmt:
+      return .becomeStmt(BecomeStmtSyntax(self)!)
     case .breakStmt:
       return .breakStmt(BreakStmtSyntax(self)!)
     case .continueStmt:

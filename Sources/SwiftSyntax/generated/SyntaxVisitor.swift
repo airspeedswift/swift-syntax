@@ -365,6 +365,20 @@ open class SyntaxVisitor {
   open func visitPost(_ node: BackDeployedAttributeArgumentsSyntax) {
   }
 
+  /// Visiting `BecomeStmtSyntax` specifically.
+  ///   - Parameter node: the node we are visiting.
+  ///   - Returns: how should we continue visiting.
+  @_spi(ExperimentalLanguageFeatures)
+  open func visit(_ node: BecomeStmtSyntax) -> SyntaxVisitorContinueKind {
+    return .visitChildren
+  }
+
+  /// The function called after visiting `BecomeStmtSyntax` and its descendants.
+  ///   - node: the node we just finished visiting.
+  @_spi(ExperimentalLanguageFeatures)
+  open func visitPost(_ node: BecomeStmtSyntax) {
+  }
+
   /// Visiting ``BinaryOperatorExprSyntax`` specifically.
   ///   - Parameter node: the node we are visiting.
   ///   - Returns: how should we continue visiting.
@@ -3853,6 +3867,14 @@ open class SyntaxVisitor {
   }
 
   @inline(never)
+  private func visitBecomeStmtSyntaxImpl(_ node: Syntax) {
+    if visit(BecomeStmtSyntax(unsafeCasting: node)) == .visitChildren {
+      visitChildren(node)
+    }
+    visitPost(BecomeStmtSyntax(unsafeCasting: node))
+  }
+
+  @inline(never)
   private func visitBinaryOperatorExprSyntaxImpl(_ node: Syntax) {
     if visit(BinaryOperatorExprSyntax(unsafeCasting: node)) == .visitChildren {
       visitChildren(node)
@@ -6086,6 +6108,8 @@ open class SyntaxVisitor {
       return self.visitAwaitExprSyntaxImpl(_:)
     case .backDeployedAttributeArguments:
       return self.visitBackDeployedAttributeArgumentsSyntaxImpl(_:)
+    case .becomeStmt:
+      return self.visitBecomeStmtSyntaxImpl(_:)
     case .binaryOperatorExpr:
       return self.visitBinaryOperatorExprSyntaxImpl(_:)
     case .booleanLiteralExpr:
@@ -6688,6 +6712,8 @@ open class SyntaxVisitor {
       self.visitAwaitExprSyntaxImpl(node)
     case .backDeployedAttributeArguments:
       self.visitBackDeployedAttributeArgumentsSyntaxImpl(node)
+    case .becomeStmt:
+      self.visitBecomeStmtSyntaxImpl(node)
     case .binaryOperatorExpr:
       self.visitBinaryOperatorExprSyntaxImpl(node)
     case .booleanLiteralExpr:

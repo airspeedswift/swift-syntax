@@ -384,6 +384,16 @@ public func childName(_ keyPath: AnyKeyPath) -> String? {
     return "platforms"
   case \BackDeployedAttributeArgumentsSyntax.unexpectedAfterPlatforms:
     return "unexpectedAfterPlatforms"
+  case \BecomeStmtSyntax.unexpectedBeforeBecomeKeyword:
+    return "unexpectedBeforeBecomeKeyword"
+  case \BecomeStmtSyntax.becomeKeyword:
+    return "becomeKeyword"
+  case \BecomeStmtSyntax.unexpectedBetweenBecomeKeywordAndExpression:
+    return "unexpectedBetweenBecomeKeywordAndExpression"
+  case \BecomeStmtSyntax.expression:
+    return "expression"
+  case \BecomeStmtSyntax.unexpectedAfterExpression:
+    return "unexpectedAfterExpression"
   case \BinaryOperatorExprSyntax.unexpectedBeforeOperator:
     return "unexpectedBeforeOperator"
   case \BinaryOperatorExprSyntax.operator:

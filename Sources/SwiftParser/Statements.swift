@@ -108,6 +108,8 @@ extension Parser {
       return label(self.parseYieldStatement(yieldHandle: handle), with: optLabel)
     case (.then, let handle)?:
       return label(self.parseThenStatement(handle: handle), with: optLabel)
+    case (.become, let handle)?:
+      return label(self.parseBecomeStatement(handle: handle), with: optLabel)
     case nil:
       if optLabel != nil, self.at(.leftBrace) {
         // A labeled block without `do`; diagnosed as a missing `do`.
@@ -902,6 +904,36 @@ extension Parser {
 }
 
 extension Parser {
+  /// Parse a `become` statement (a guaranteed tail call).
+  mutating func parseBecomeStatement(handle: RecoveryConsumptionHandle) -> RawStmtSyntax {
+    assert(languageFeatures.contains(.becomeStatements))
+
+    let (unexpectedBeforeBecome, become) = self.eat(handle)
+    let hasMisplacedTry = unexpectedBeforeBecome?.containsToken(where: { TokenSpec(.try) ~= $0 }) ?? false
+
+    var expr = self.parseExpression(flavor: .basic, pattern: .none)
+    if hasMisplacedTry && !expr.is(RawTryExprSyntax.self) && !expr.is(RawMissingExprSyntax.self) {
+      expr = RawExprSyntax(
+        RawTryExprSyntax(
+          tryKeyword: missingToken(.try),
+          questionOrExclamationMark: nil,
+          expression: expr,
+          arena: self.arena
+        )
+      )
+    }
+    return RawStmtSyntax(
+      RawBecomeStmtSyntax(
+        unexpectedBeforeBecome,
+        becomeKeyword: become,
+        expression: expr,
+        arena: self.arena
+      )
+    )
+  }
+}
+
+extension Parser {
   struct StatementLabel {
     var label: RawTokenSyntax
     var colon: RawTokenSyntax
@@ -1146,6 +1178,16 @@ extension Parser.Lookahead {
     case .then?:
       return atContextualKeywordPrefixedSyntax(
         exprFlavor: .basic,
+        preferPostfixExpr: false,
+        allowNextLineOperand: !preferExpr
+      )
+    case .become?:
+      // As for 'then': 'become(' and 'become.' with no space, 'become {', and
+      // 'become' followed by an operator are expressions using an identifier
+      // named 'become'.
+      return atContextualKeywordPrefixedSyntax(
+        exprFlavor: .basic,
+        acceptClosure: false,
         preferPostfixExpr: false,
         allowNextLineOperand: !preferExpr
       )

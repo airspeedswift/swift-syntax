@@ -1171,7 +1171,7 @@ public struct StmtSyntax: StmtSyntaxProtocol, SyntaxHashable {
 
   static func isKindOf(_ kind: SyntaxKind) -> Bool {
     switch kind {
-    case .breakStmt, .continueStmt, .deferStmt, .discardStmt, .doStmt, .expressionStmt, .fallThroughStmt, .forStmt, .guardStmt, .labeledStmt, .missingStmt, .repeatStmt, .returnStmt, .thenStmt, .throwStmt, .whileStmt, .yieldStmt:
+    case .becomeStmt, .breakStmt, .continueStmt, .deferStmt, .discardStmt, .doStmt, .expressionStmt, .fallThroughStmt, .forStmt, .guardStmt, .labeledStmt, .missingStmt, .repeatStmt, .returnStmt, .thenStmt, .throwStmt, .whileStmt, .yieldStmt:
       return true
     default:
       return false
@@ -1239,6 +1239,7 @@ public func asProtocol(_: StmtSyntaxProtocol.Protocol) -> StmtSyntaxProtocol {
 
   public static var structure: SyntaxNodeStructure {
     return .choices([
+      .node(BecomeStmtSyntax.self),
       .node(BreakStmtSyntax.self),
       .node(ContinueStmtSyntax.self),
       .node(DeferStmtSyntax.self),
@@ -1647,6 +1648,7 @@ extension Syntax {
       .node(AvailabilityMacroDefinitionFileSyntax.self),
       .node(AwaitExprSyntax.self),
       .node(BackDeployedAttributeArgumentsSyntax.self),
+      .node(BecomeStmtSyntax.self),
       .node(BinaryOperatorExprSyntax.self),
       .node(BooleanLiteralExprSyntax.self),
       .node(BorrowExprSyntax.self),

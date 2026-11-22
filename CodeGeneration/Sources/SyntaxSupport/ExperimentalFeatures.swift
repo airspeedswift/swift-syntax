@@ -28,6 +28,7 @@ public enum ExperimentalFeature: String, CaseIterable {
   case coroutineFunctions
   case extendedSpecializedAttribute
   case singleYieldFunctions
+  case becomeStatements
 
   /// The name of the feature as it is written in the compiler's `Features.def` file.
   public var featureName: String {
@@ -36,6 +37,8 @@ public enum ExperimentalFeature: String, CaseIterable {
       return "ReferenceBindings"
     case .thenStatements:
       return "ThenStatements"
+    case .becomeStatements:
+      return "BecomeStatements"
     case .doExpressions:
       return "DoExpressions"
     case .nonescapableTypes:
@@ -72,6 +75,8 @@ public enum ExperimentalFeature: String, CaseIterable {
       return "reference bindings"
     case .thenStatements:
       return "'then' statements"
+    case .becomeStatements:
+      return "'become' statements for guaranteed tail calls"
     case .doExpressions:
       return "'do' expressions"
     case .nonescapableTypes:

@@ -62,6 +62,8 @@ extension SyntaxKind {
       return "'await' expression"
     case .backDeployedAttributeArguments:
       return "'@backDeployed' arguments"
+    case .becomeStmt:
+      return "'become' statement"
     case .binaryOperatorExpr:
       return "operator"
     case .booleanLiteralExpr:

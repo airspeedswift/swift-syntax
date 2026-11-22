@@ -46,6 +46,8 @@ public enum SyntaxKind: Sendable {
   case availabilityMacroDefinitionFile
   case awaitExpr
   case backDeployedAttributeArguments
+  @_spi(ExperimentalLanguageFeatures)
+  case becomeStmt
   case binaryOperatorExpr
   case booleanLiteralExpr
   case borrowExpr
@@ -493,6 +495,8 @@ public enum SyntaxKind: Sendable {
     case .awaitExpr:
       return true
     case .backDeployedAttributeArguments:
+      return true
+    case .becomeStmt:
       return true
     case .binaryOperatorExpr:
       return true
@@ -1016,6 +1020,8 @@ public enum SyntaxKind: Sendable {
       return AwaitExprSyntax.self
     case .backDeployedAttributeArguments:
       return BackDeployedAttributeArgumentsSyntax.self
+    case .becomeStmt:
+      return BecomeStmtSyntax.self
     case .binaryOperatorExpr:
       return BinaryOperatorExprSyntax.self
     case .booleanLiteralExpr:
@@ -1616,6 +1622,8 @@ public enum SyntaxKind: Sendable {
       return "AwaitExprSyntax"
     case .backDeployedAttributeArguments:
       return "BackDeployedAttributeArgumentsSyntax"
+    case .becomeStmt:
+      return "BecomeStmtSyntax"
     case .binaryOperatorExpr:
       return "BinaryOperatorExprSyntax"
     case .booleanLiteralExpr:
@@ -2216,6 +2224,8 @@ public enum SyntaxKind: Sendable {
       return "awaitExpr"
     case .backDeployedAttributeArguments:
       return "backDeployedAttributeArguments"
+    case .becomeStmt:
+      return "becomeStmt"
     case .binaryOperatorExpr:
       return "binaryOperatorExpr"
     case .booleanLiteralExpr:
